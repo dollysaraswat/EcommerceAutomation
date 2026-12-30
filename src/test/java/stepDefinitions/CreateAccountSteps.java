@@ -12,6 +12,8 @@ import pages.CreateAccountPageLocators;
 import pages.LoginPageLocators;
 import utils.DriveFactory;
 import utils.CommonUtils;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 
 public class CreateAccountSteps {
@@ -34,8 +36,11 @@ public class CreateAccountSteps {
 	 
 	 @And("User select gender and enter password {string}")
 	    public void user_selectgender_password(String password) throws Exception{
-	    	driver.findElement(By.xpath(createaccountlocators.Mrsradio)).click();
-	    	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15)); 
+		 
+		 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		 wait.until(ExpectedConditions.elementToBeClickable(By.xpath(createaccountlocators.Mrsradio))).click();
+	    //	driver.findElement(By.xpath(createaccountlocators.Mrsradio)).click();
+	    //	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15)); 
 	    	driver.findElement(By.xpath(createaccountlocators.password)).sendKeys(password);		
 	    }
     
