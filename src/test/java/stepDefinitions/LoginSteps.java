@@ -16,6 +16,8 @@ import pages.LoginPageLocators;
 
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
+import utils.DriveFactory;
+import utils.CommonUtils;
 
 
 public class LoginSteps {
@@ -33,11 +35,13 @@ public class LoginSteps {
     }
     
     
-    @When("User enters name {string} and Emailaddress {string}")
-    public void user_signin_page(String name,String mail) throws Exception{
+    @When("User enters name {string} and Emailaddress <mail>")
+    public void user_signin_page(String name) throws Exception{
     	
+    	String mail =  CommonUtils.generateEmail();	
     	driver.findElement(By.xpath(loginlocators.SignInName)).sendKeys(name);
-    	driver.findElement(By.xpath(loginlocators.SignInEmail)).sendKeys(mail);		   
+    	driver.findElement(By.xpath(loginlocators.SignInEmail)).sendKeys(mail);		 
+    	CommonUtils.generateEmail();
     }
     
     

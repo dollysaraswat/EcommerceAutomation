@@ -3,7 +3,7 @@
   @Signin
   Scenario: User signin to application
     Given User is on login page
-    When User enters name "dolly" and Emailaddress "dollytest22@gmail.com"
+    When User enters name "dolly" and Emailaddress <mail>
     Then User should be navigated to create account page
     And  User select gender and enter password "Dolly812@"
     And User select date
