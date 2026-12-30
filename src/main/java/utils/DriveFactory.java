@@ -28,6 +28,8 @@ public class DriveFactory {
 	        options.addArguments("--remote-debugging-port=0");
 	        options.addArguments("--no-sandbox");
 	        options.addArguments("--disable-dev-shm-usage");  
+	        options.addArguments("--headless=new");
+	        options.addArguments("--window-size=1920,1080");
 	          driver = new ChromeDriver(service, options);
 	        ConfigReader reader = new ConfigReader();
 	        String url = reader.getUrl();
