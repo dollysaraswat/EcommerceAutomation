@@ -25,13 +25,13 @@ jobs:
       - name: Run Test Pack
         run: |
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            mvn test -Dcucumber.filter.tags="${{ github.event.inputs.tag }}"
+            mvn verify -Dcucumber.filter.tags="${{ github.event.inputs.tag }}"
           else
-            mvn test
+            mvn verify
           fi
       - name: Upload Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Test-Report
-          path: target/
+          path: target/site/serenity/
