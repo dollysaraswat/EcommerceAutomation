@@ -25,11 +25,12 @@ public class DriveFactory {
 	        
 	        ChromeDriverService service = new ChromeDriverService.Builder() .usingAnyFreePort().build();
             ChromeOptions options = new ChromeOptions();
-	        options.addArguments("--remote-debugging-port=0");
-	        options.addArguments("--no-sandbox");
-	        options.addArguments("--disable-dev-shm-usage");  
-	        options.addArguments("--headless=new");
+	        options.addArguments("--remote-debugging-port=0");     
+	        options.addArguments("--headless");
+	        options.addArguments("--disable-gpu");
 	        options.addArguments("--window-size=1920,1080");
+	        options.addArguments("--no-sandbox");
+	        options.addArguments("--disable-dev-shm-usage");
 	          driver = new ChromeDriver(service, options);
 	        ConfigReader reader = new ConfigReader();
 	        String url = reader.getUrl();
