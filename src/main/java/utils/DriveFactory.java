@@ -2,7 +2,6 @@ package utils;
 
 import java.time.Duration;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
@@ -10,20 +9,19 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-import utils.ConfigReader;
-
-
-
 public class DriveFactory {
-	
-	public static WebDriver driver;
-	 public static  WebDriver getDriver() throws Exception {
-		 
-		 if(driver == null) {
-		 
-	        WebDriverManager.chromedriver().setup();
-	        
-	        ChromeDriverService service = new ChromeDriverService.Builder() .usingAnyFreePort().build();
+
+    public static WebDriver driver;
+
+    public static WebDriver getDriver() throws Exception {
+
+        if (driver == null) {
+
+            WebDriverManager.chromedriver().setup();
+
+            ChromeDriverService service = new ChromeDriverService.Builder()
+                    .usingAnyFreePort().build();
+
             ChromeOptions options = new ChromeOptions();
 	        options.addArguments("--remote-debugging-port=0");     
 	        options.addArguments("--headless");
@@ -40,6 +38,10 @@ public class DriveFactory {
 	        
 		 }   return driver;
 	        }
-	    }
-
-
+    public static void quitDriver() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+        }
+    }
+}
