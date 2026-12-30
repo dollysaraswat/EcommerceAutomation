@@ -19,6 +19,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import utils.DriveFactory;
 import utils.CommonUtils;
 
+import java.time.Duration;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
 
 public class LoginSteps {
 	
@@ -30,7 +34,10 @@ public class LoginSteps {
     public void user_is_on_login_page() throws Exception {
         
     	driver = DriveFactory.getDriver();
-        driver.findElement(By.xpath(loginlocators.LoginSigninlink)).click();
+    	
+    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    	wait.until(ExpectedConditions.elementToBeClickable(By.xpath(loginlocators.LoginSigninlink))).click();
+       // driver.findElement(By.xpath(loginlocators.LoginSigninlink)).click();
         
     }
     
